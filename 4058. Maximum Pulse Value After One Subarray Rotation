@@ -1,0 +1,27 @@
+class Solution {
+    public long maxValue(int[] nums) {
+        long prefix = 0;
+        long maxEven = 0;
+        long maxOdd = Long.MIN_VALUE;
+        long maxGain = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (i % 2 == 0) {
+                prefix += nums[i];
+            } else {
+                prefix -= (long) nums[i];
+            }
+            if ((i + 1) % 2 == 0) {
+                maxGain = Math.max(maxGain,
+                        -2L * (prefix - maxEven));
+                maxEven = Math.max(maxEven, prefix);
+            } else {
+                if (maxOdd != Long.MIN_VALUE) {
+                    maxGain = Math.max(maxGain,
+                            -2L * (prefix - maxOdd));
+                }
+                maxOdd = Math.max(maxOdd, prefix);
+            }
+        }
+        return prefix + maxGain;
+    }
+}
